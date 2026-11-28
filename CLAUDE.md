@@ -11,6 +11,7 @@ costume.yuniruyuni.net — Virtual TechLead / VTuber ゆにるユニが通常配
 - **Runtime/Package Manager:** Bun (workspaces: client, server, e2e)
 - **Frontend:** React 19 + TypeScript + Tailwind CSS v4 + wouter (ルーター) + react-use
 - **Backend:** Hono — **静的配信のみ** (compress + secureHeaders + `/health` + serveStatic)。tRPC / DB / API なし
+- **Tracing:** OpenTelemetry (OTLP/gRPC)。要求ごとに SERVER スパンを張り、yuniview が要求数として数える。`OTEL_EXPORTER_OTLP_ENDPOINT` が無ければ何もしない
 - **SSG / 画像処理:** `client/bin/html.ts` (per-costume HTML を生成), `client/bin/image.ts` (sharp で webp 変換 + サムネ / OGP 生成)
 - **Linting/Formatting:** Biome (`biome.jsonc`)
 - **Testing:** bun:test (unit), Playwright (e2e)
@@ -64,12 +65,16 @@ bun run fix:lint      # Biome auto-fix (全ワークスペース)
 ├── server/                   # @costume/server (静的配信専用)
 │   ├── package.json
 │   ├── tsconfig.json
+│   ├── build.ts              # 単一実行ファイル化 (OTLP gRPC exporter の @grpc/grpc-js を束ねる)
 │   └── src/
-│       ├── index.ts           # Bun.serve エントリ
+│       ├── index.ts           # Bun.serve エントリ (startTracing を最初に呼ぶ)
 │       ├── infra/
-│       │   └── logger.ts      # console ロガー
+│       │   ├── logger.ts      # console ロガー
+│       │   └── tracing/       # OpenTelemetry の開始 / 停止 (template から持ち込んだ共通モジュール)
 │       └── presentation/
-│           └── index.ts       # createApp: compress + secureHeaders + /health + serveStatic
+│           ├── index.ts       # createApp: requestTrace + compress + secureHeaders + /health + serveStatic
+│           └── middleware/
+│               └── request-trace.ts  # 要求ごとの SERVER スパン (経路は型のみ、/health は除外)
 │
 └── e2e/                      # @costume/e2e
     ├── package.json

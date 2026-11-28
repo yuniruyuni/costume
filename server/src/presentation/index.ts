@@ -2,11 +2,15 @@ import { Hono } from "hono";
 import { serveStatic } from "hono/bun";
 import { compress } from "hono/compress";
 import { secureHeaders } from "hono/secure-headers";
+import { requestTrace } from "./middleware/request-trace";
 
 const STATIC_DIR = process.env.STATIC_DIR ?? "./static";
 
 export function createApp() {
   const app = new Hono();
+
+  // 最初に張る。静的ファイルも含め、返した要求はすべてここで数える。
+  app.use(requestTrace());
 
   app.use(compress());
 
