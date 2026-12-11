@@ -456,6 +456,15 @@ export const rawCostumes: Omit<Costume, "thumbnail" | "image">[] = [
       "8月10日バニーの日ということ探して着てみたバニーガールなお洋服です〜！ふともものあたりがだいぶせくしー・・・",
     vrchat_only: false,
   },
+  {
+    id: "fanyue",
+    name: "Fanyue",
+    author: "MELTY:Ri",
+    booth: "https://booth.pm/ja/items/8646781",
+    comment:
+      "中華風の飾りと月のモチーフがかわいい衣装です。ロマサガ３の配信で使わせていただこうと思ってサラちゃんテーマになるように、アイボリーの上衣と金色の袖、若草色のスカートに色を変えて着ています。",
+    vrchat_only: false,
+  },
 ];
 
 export const costumes = rawCostumes.map((costume) => ({
