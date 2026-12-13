@@ -25,7 +25,7 @@ for (const costume of rawCostumes) {
   const title = escapeHtml(`ゆにコス: ${costume.name}`);
   const description = escapeHtml(truncate(costume.comment, 200));
   const url = `https://costume.yuniruyuni.net/${costume.id}`;
-  const image = `https://costume.yuniruyuni.net/ogp/${costume.id}.webp?v=2`;
+  const image = `https://costume.yuniruyuni.net/ogp/${costume.id}.webp?v=3`;
   const alt = escapeHtml(`ゆにるユニの衣装「${costume.name}」`);
 
   const html = template

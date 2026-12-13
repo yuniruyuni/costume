@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>水色のチェック柄にレースとリボンをあしらった衣装カードの枠</title>
+  <defs>
+    <pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#e6f4ff"/>
+      <path d="M10 0V40M0 10H40" stroke="#94c0db" stroke-width="20" opacity=".46"/>
+    </pattern>
+    <g id="scallop">
+      <circle r="22" fill="#fbfaff"/>
+      <circle cx="-10" r="5" fill="#b5d6ea"/>
+    </g>
+    <g id="lace">
+      <use xlink:href="#scallop" y="55"/>
+      <use xlink:href="#scallop" y="95"/>
+      <use xlink:href="#scallop" y="135"/>
+      <use xlink:href="#scallop" y="175"/>
+      <use xlink:href="#scallop" y="215"/>
+      <use xlink:href="#scallop" y="255"/>
+      <use xlink:href="#scallop" y="295"/>
+      <use xlink:href="#scallop" y="335"/>
+      <use xlink:href="#scallop" y="375"/>
+      <use xlink:href="#scallop" y="415"/>
+      <use xlink:href="#scallop" y="455"/>
+      <use xlink:href="#scallop" y="495"/>
+      <use xlink:href="#scallop" y="535"/>
+      <use xlink:href="#scallop" y="575"/>
+    </g>
+    <g id="bow" transform="translate(109 63) rotate(-25)" fill="#9abdda" stroke="#fff" stroke-width="3">
+      <path d="M0 0L-28 52L-11 45L-5 57L6 0L23 54L29 37L44 42L5 0Z"/>
+      <path d="M0 0Q-54 -48 -50 0Q-48 30 0 6Q52 32 51 0Q54 -43 0 0"/>
+      <circle r="11"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="url(#check)"/>
+  <rect x="68" y="22" width="1064" height="586" rx="62" fill="#fbfaff"/>
+  <use xlink:href="#lace" x="68"/>
+  <use xlink:href="#lace" transform="translate(1132 0) scale(-1 1)"/>
+  <rect x="86" y="31" width="1028" height="568" rx="46" stroke="#88b6d4" stroke-width="3" stroke-dasharray="10 9" fill="none"/>
+  <use xlink:href="#bow"/>
+  <use xlink:href="#bow" transform="translate(1200 0) scale(-1 1)"/>
+  <use xlink:href="#bow" transform="translate(0 630) scale(1 -1)"/>
+  <use xlink:href="#bow" transform="translate(1200 630) scale(-1 -1)"/>
+</svg>

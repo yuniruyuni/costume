@@ -4,24 +4,18 @@ export const cardWidth = 1200;
 export const cardHeight = 630;
 
 export async function renderCard(source: string) {
-  // 透過余白を除き、2:1 に中央クロップされても上下に余白を残す。
-  const margin = 32;
+  // 四隅のリボンと上下のステッチの内側に全景を収める。
+  const marginX = 168;
+  const marginY = 48;
   const { data, info } = await sharp(source)
     .trim({ background: "#00000000", threshold: 0, lineArt: true })
-    .resize(cardWidth - margin * 2, cardHeight - margin * 2, {
+    .resize(cardWidth - marginX * 2, cardHeight - marginY * 2, {
       fit: "inside",
     })
     .png()
     .toBuffer({ resolveWithObject: true });
 
-  return sharp({
-    create: {
-      width: cardWidth,
-      height: cardHeight,
-      channels: 3,
-      background: "#f5effc",
-    },
-  })
+  return sharp(`${import.meta.dir}/ogp-frame.svg`)
     .composite([
       {
         input: data,
