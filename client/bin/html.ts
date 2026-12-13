@@ -1,5 +1,6 @@
 import { mkdir } from "node:fs/promises";
 import { rawCostumes } from "../src/costumes";
+import { cardHeight, cardWidth } from "./ogp";
 
 function escapeHtml(s: string): string {
   return s
@@ -24,7 +25,8 @@ for (const costume of rawCostumes) {
   const title = escapeHtml(`ゆにコス: ${costume.name}`);
   const description = escapeHtml(truncate(costume.comment, 200));
   const url = `https://costume.yuniruyuni.net/${costume.id}`;
-  const image = `https://costume.yuniruyuni.net/ogp/${costume.id}.webp`;
+  const image = `https://costume.yuniruyuni.net/ogp/${costume.id}.webp?v=2`;
+  const alt = escapeHtml(`ゆにるユニの衣装「${costume.name}」`);
 
   const html = template
     .replace(
@@ -41,11 +43,13 @@ for (const costume of rawCostumes) {
     )
     .replace(
       '<meta property="og:image" content="https://costume.yuniruyuni.net/ogp.webp" />',
-      `<meta property="og:image" content="${image}" />`,
-    )
-    .replace(
-      '<meta property="twitter:card" content="summary_large_image" />',
-      `<meta property="twitter:card" content="summary_large_image" />\n    <meta property="twitter:image" content="${image}" />`,
+      `<meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="${cardWidth}" />
+    <meta property="og:image:height" content="${cardHeight}" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:alt" content="${alt}" />
+    <meta name="twitter:image" content="${image}" />
+    <meta name="twitter:image:alt" content="${alt}" />`,
     )
     .replace(
       /<meta name="description" content="[^"]*">/,

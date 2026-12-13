@@ -1,11 +1,11 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import sharp, { type AvailableFormatInfo, type ResizeOptions } from "sharp";
+import sharp, { type AvailableFormatInfo } from "sharp";
+import { renderCard } from "./ogp";
 
 type ImageConverterOptions = {
   width?: number;
   height?: number;
-  position?: ResizeOptions["position"];
 };
 
 class ImageConverter {
@@ -62,11 +62,13 @@ const imageConv = new ImageConverter(
   {},
 );
 
-const ogpConv = new ImageConverter(
-  "../images/",
-  "static/ogp/",
-  sharp.format.webp,
-  { width: 1200, height: 630, position: sharp.gravity.north },
-);
+async function buildCards() {
+  await mkdir("static/ogp", { recursive: true });
+  for await (const src of new Bun.Glob("*.png").scan("../images")) {
+    const name = path.basename(src, ".png");
+    const card = await renderCard(`../images/${src}`);
+    await card.toFile(`static/ogp/${name}.webp`);
+  }
+}
 
-await Promise.all([thumbConv.run(), imageConv.run(), ogpConv.run()]);
+await Promise.all([thumbConv.run(), imageConv.run(), buildCards()]);
