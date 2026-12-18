@@ -465,6 +465,78 @@ export const rawCostumes: Omit<Costume, "thumbnail" | "image">[] = [
       "中華風の飾りと月のモチーフがかわいい衣装です。ロマサガ３の配信で使わせていただこうと思ってサラちゃんテーマになるように、アイボリーの上衣と金色の袖、若草色のスカートに色を変えて着ています。",
     vrchat_only: false,
   },
+  {
+    id: "pure_lily_dress",
+    name: "ピュアリリィワンピース -PureLilyDress-",
+    author: "白猫通りのナギ亭",
+    booth: "https://booth.pm/ja/items/8424325",
+    comment:
+      "裾に向かって少しずつピンクが濃くなる、ふんわりしたワンピースです。胸元と袖口のおそろいのリボンもかわいい！",
+    vrchat_only: false,
+  },
+  {
+    id: "summer_lazy",
+    name: "Summer Lazy",
+    author: "#Relee",
+    booth: "https://booth.pm/ja/items/5830612",
+    comment:
+      "シルクブラックのキャミワンピースに、透け感のある白いシャツを羽織りました。のんびり過ごしたい日に似合いそうなリラックスコーデです。",
+    vrchat_only: false,
+  },
+  {
+    id: "hatsukoi_maid",
+    name: "初恋メイド",
+    author: "OKITUNELAND",
+    booth: "https://booth.pm/ja/items/5945723",
+    comment:
+      "着物のような長い袖と、真っ白なエプロンを合わせた和風のメイド服です。袖に広がる青いお花の模様がとても綺麗です✨️",
+    vrchat_only: false,
+  },
+  {
+    id: "sailor_china",
+    name: "セーラーチャイナ",
+    author: "P_Store",
+    booth: "https://booth.pm/ja/items/5239648",
+    comment:
+      "セーラー襟とチャイナ服の組み合わせがかわいいお洋服です。ふんわりした白い袖に、淡いミントグリーンとチャコールグレーを合わせています。",
+    vrchat_only: false,
+  },
+  {
+    id: "kimono_dress",
+    name: "着物ドレス",
+    author: "SENITI_STORE",
+    booth: "https://booth.pm/ja/items/5094236",
+    comment:
+      "青と金のバラ柄が華やかな着物ドレスです。大きく広がる振袖と短めの裾に、黒いレースアップブーツを合わせてみました。",
+    vrchat_only: false,
+  },
+  {
+    id: "gym_uniform_tracksuit",
+    name: "バーチャルギャルみ体操着（ジャージ）",
+    author: "ネムタインストア",
+    booth: "https://booth.pm/ja/items/7411915",
+    comment:
+      "赤いジャージ上下にルーズソックスとローファーを合わせた体操着コーデです。いつもとちょっと違うスポーティーな雰囲気に！",
+    vrchat_only: false,
+  },
+  {
+    id: "gym_uniform_bloomers",
+    name: "バーチャルギャルみ体操着（体操服）",
+    author: "ネムタインストア",
+    booth: "https://booth.pm/ja/items/7411915",
+    comment:
+      "体操服をシャツアウトにしてブルマと合わせたバージョンです。こちらもルーズソックスとローファーの組み合わせ！",
+    vrchat_only: false,
+  },
+  {
+    id: "sleigh_bell",
+    name: "Sleigh Bell",
+    author: "meolabs",
+    booth: "https://booth.pm/ja/items/9392355",
+    comment:
+      "赤チェックが華やかなクリスマスモチーフの衣装です✨️ ふわふわのミトンや腰のトナカイのぬいぐるみ、雪の飾りがとってもかわいい冬のお洋服！",
+    vrchat_only: false,
+  },
 ];
 
 export const costumes = rawCostumes.map((costume) => ({
